@@ -23,7 +23,7 @@
 <p align="center"><sub>For partnership and procurement inquiries, contact <a href="mailto:opensource@limxdynamics.com">opensource@limxdynamics.com</a></sub></p>
 
 LimX Dynamics' fork of [General Motion Retargeting (GMR)](https://github.com/YanjieZe/GMR). It
-retargets human motion capture onto two TRON-family humanoids -- `limx_oli_edu` and `limx_luna` --
+retargets human motion capture onto two LimX humanoid robots -- `limx_oli_edu` and `limx_luna` --
 and exports the result in the formats [BeyondMimic](https://github.com/HybridRobotics/whole_body_tracking)
 and [luna-beyondmimic](https://github.com/limxdynamics/luna-beyondmimic) read. This page covers the
 fork; the machinery underneath is upstream's.
@@ -258,7 +258,7 @@ A pickled dict, loaded with `np.load(path, allow_pickle=True).item()`:
 | `dof_pos_vel` | `(T, N, 2)` | Joint position [rad] and velocity [rad/s] |
 | `body_states` | `(T, B, 13)` | `pos(3)` + `quat_xyzw(4)` + `lin_vel(3)` + `ang_vel(3)`, world frame |
 
-Quaternions are **xyzw** here, matching what `npy_to_npz.py` expects. For `limx_luna`: `N = 27`, `B = 37`. The consumer reorders both axes by name, so only the names have to agree — joint names exactly, body names as a subset of its articulation (the 14 linkage/helper bodies it adds are zero-filled).
+Quaternions are **xyzw** here, matching what `npy_to_npz.py` expects. For `limx_luna`: `N = 27`, `B = 38`. The consumer reorders both axes by name, so only the names have to agree — joint names exactly, body names as a subset of its articulation (the 14 linkage/helper bodies it adds are zero-filled).
 
 #### BeyondMimic `.npz` / `.pkl`
 

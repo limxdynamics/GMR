@@ -1,7 +1,7 @@
 # General Motion Retargeting (GMR)
 
 LimX Dynamics' fork of [GMR](https://github.com/YanjieZe/GMR). It retargets human motion capture onto
-the TRON-family humanoids `limx_oli_edu` and `limx_luna`, and exports the motion in the formats
+the LimX humanoid robots `limx_oli_edu` and `limx_luna`, and exports the motion in the formats
 [BeyondMimic](https://github.com/HybridRobotics/whole_body_tracking) and
 [luna-beyondmimic](https://github.com/limxdynamics/luna-beyondmimic) read.
 

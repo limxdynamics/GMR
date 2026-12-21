@@ -23,7 +23,7 @@
 <p align="center"><sub>合作采购请联系 <a href="mailto:opensource@limxdynamics.com">opensource@limxdynamics.com</a></sub></p>
 
 逐际动力（LimX Dynamics）对 [General Motion Retargeting (GMR)](https://github.com/YanjieZe/GMR) 的 fork：
-把人体动捕数据重定向到两款 TRON 系列人形（`limx_oli_edu` 与 `limx_luna`），并按
+把人体动捕数据重定向到两款 LimX 人形机器人（`limx_oli_edu` 与 `limx_luna`），并按
 [BeyondMimic](https://github.com/HybridRobotics/whole_body_tracking) 与
 [luna-beyondmimic](https://github.com/limxdynamics/luna-beyondmimic) 能直接读取的格式导出。
 本页只讲 fork 的部分，底层实现与上游一致。
@@ -236,7 +236,7 @@ python scripts/batch_gmr_pkl_to_csv.py --folder output/
 | `dof_pos_vel` | `(T, N, 2)` | 关节位置 [rad] 与速度 [rad/s] |
 | `body_states` | `(T, B, 13)` | `pos(3)` + `quat_xyzw(4)` + `lin_vel(3)` + `ang_vel(3)`，世界系 |
 
-这里的四元数为 **xyzw** 顺序，与 `npy_to_npz.py` 的期望一致。对 `limx_luna`：`N = 27`、`B = 37`。消费方按名称重排两个轴，因此只需名称一致——关节名需完全一致，body 名是其关节体的子集（它追加的 14 个连杆/辅助 body 会被零填充）。
+这里的四元数为 **xyzw** 顺序，与 `npy_to_npz.py` 的期望一致。对 `limx_luna`：`N = 27`、`B = 38`。消费方按名称重排两个轴，因此只需名称一致——关节名需完全一致，body 名是其关节体的子集（它追加的 14 个连杆/辅助 body 会被零填充）。
 
 #### BeyondMimic `.npz` / `.pkl`
 
